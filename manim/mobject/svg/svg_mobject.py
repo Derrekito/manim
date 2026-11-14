@@ -94,6 +94,10 @@ class SVGMobject(VMobject, metaclass=ConvertToOpenGL):
         Further arguments passed to the parent class.
     """
 
+    #: The groups in ``id_to_vgroup_dict`` are not drawn. The submobjects they group
+    #: are, and the cache key reaches them through :attr:`submobjects`.
+    _hash_excluded_attributes = frozenset({"id_to_vgroup_dict"})
+
     def __init__(
         self,
         file_name: str | os.PathLike | None = None,
@@ -527,6 +531,9 @@ class VMobjectFromSVGPath(VMobject, metaclass=ConvertToOpenGL):
         Further keyword arguments are passed to the parent
         class.
     """
+
+    #: ``path_obj`` is only read to create :attr:`points`, which are in the cache key.
+    _hash_excluded_attributes = frozenset({"path_obj"})
 
     def __init__(
         self,
